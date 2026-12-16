@@ -14,7 +14,7 @@
       ["Paneer 65", 250], ["Schezwan Paneer", 230], ["Veg Sizzlers", 350],
       ["Chinese Sizzlers", 350], ["Spring Roll", 210], ["Veg Fried Rice", 180],
       ["Schezwan Fried Rice", 210], ["Paneer Fried Rice", 210], ["Crispy Corn", 240],
-      ["French Fries", 110], ["Cheese Fries", 170]
+      ["French Fries", 110], ["Cheese Fries", 150]
     ]],
     ["Swadeshi Starters", [
       ["Mix Veg Pakora", 160], ["Paneer Pakoda", 180], ["Hara Bhara Kabab", 180],
