@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Firebase Check</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #fbf1d6; color: #26210f; margin: 0; padding: 16px; }
+  h2 { font-family: Georgia, serif; color: #14301f; margin: 0 0 12px; }
+  .r { background: #fff; border-radius: 10px; border-left: 6px solid #999; padding: 10px 12px; margin: 8px 0; }
+  .r.ok { border-color: #2c7a45; } .r.bad { border-color: #b3321f; } .r.wait { border-color: #e08a1e; }
+  .r b { display: block; }
+  .r small { color: #5a5030; display: block; margin-top: 3px; word-break: break-word; }
+</style>
+</head>
+<body>
+<h2>Firebase Check</h2>
+<div id="out"></div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  function row(cls, title, detail) {
+    var d = document.createElement("div");
+    d.className = "r " + cls;
+    d.innerHTML = "<b></b><small></small>";
+    d.children[0].textContent = title;
+    d.children[1].textContent = detail || "";
+    out.appendChild(d);
+    return d;
+  }
+  function update(d, cls, title, detail) {
+    d.className = "r " + cls;
+    d.children[0].textContent = title;
+    d.children[1].textContent = detail || "";
+  }
+
+  var C = window.APP_CONFIG;
+  if (!C) { row("bad", "1. config.js nahi mili", "config.js file site ke saath upload nahi hui ya usme galti hai."); return; }
+  row("ok", "1. config.js mil gayi", "Hotel: " + C.HOTEL_NAME);
+
+  var F = C.FIREBASE;
+  if (!F) { row("bad", "2. FIREBASE abhi null hai", "config.js me FIREBASE: null hi hai. Ya to paste nahi hua, ya Netlify par purani config.js gayi hai. Nayi folder dobara upload karein."); return; }
+  row("ok", "2. FIREBASE config mili", "Keys: " + Object.keys(F).join(", "));
+
+  if (!F.databaseURL) { row("bad", "3. databaseURL nahi hai", "Config me databaseURL line honi chahiye, jaise https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app . Firebase me Realtime Database kholkar upar jo link dikhta hai wo yahan jodein."); return; }
+  if (!/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(F.databaseURL)) {
+    row("bad", "3. databaseURL galat lag raha hai", "Mila: " + F.databaseURL + "\nSahi form: https://naam-default-rtdb.region.firebasedatabase.app (aage kuch extra path ya /orders nahi).");
+    return;
+  }
+  row("ok", "3. databaseURL sahi dikh raha hai", F.databaseURL);
+
+  if (!window.firebase) { row("bad", "4. Firebase library load nahi hui", "Internet/ad-blocker ya network ne gstatic.com block kiya hoga. Doosre network ya phone data par try karein."); return; }
+  row("ok", "4. Firebase library load ho gayi");
+
+  var step5 = row("wait", "5. Database se connect ho raha hai...", "10 second tak intezar karein");
+  var db;
+  try { firebase.initializeApp(F); db = firebase.database(); }
+  catch (e) { update(step5, "bad", "5. Firebase start nahi hua", String(e.message || e)); return; }
+
+  var connected = false;
+  db.ref(".info/connected").on("value", function (s) {
+    if (s.val() === true && !connected) {
+      connected = true;
+      update(step5, "ok", "5. Database se connect ho gaya");
+      testWrite();
+    }
+  });
+  setTimeout(function () {
+    if (!connected) update(step5, "bad", "5. Database se connect nahi ho paya",
+      "databaseURL ka region ya naam galat ho sakta hai. Firebase console me Realtime Database page par upar likha link bilkul wahi copy karein. Ya internet block ho.");
+  }, 10000);
+
+  function testWrite() {
+    var step6 = row("wait", "6. Write test (rules check)...");
+    var ref = db.ref("soldout/_check");
+    ref.set(true).then(function () {
+      update(step6, "ok", "6. Write chal raha hai (Rules sahi hain)");
+      var step7 = row("wait", "7. Read test...");
+      return ref.once("value").then(function (s) {
+        update(step7, s.val() === true ? "ok" : "bad", s.val() === true ? "7. Read bhi chal raha hai" : "7. Read me galat value aayi");
+        return ref.remove();
+      });
+    }).then(function () {
+      row("ok", "Sab theek hai", "Firebase sahi jura hai. Ab customer page par DEMO MODE ki peeli line nahi dikhni chahiye. Agar phir bhi dikhe to Netlify par nayi folder deploy karke browser me hard refresh karein.");
+    }).catch(function (e) {
+      update(step6, "bad", "6. Write block ho gaya",
+        String(e.message || e) + "\n\nFirebase console -> Realtime Database -> Rules tab me README wale rules paste karke Publish dabayein.");
+    });
+  }
+})();
+</script>
+</body>
+</html>

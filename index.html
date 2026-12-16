@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14301f">
+<title>Hotel Shiv Shakti - Menu</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="demoBar" class="demo" style="display:none">DEMO MODE: order sirf isi browser me dikhega. Live ke liye config.js me Firebase jodein.</div>
+
+<div class="hdr">
+  <h1 id="hName">Hotel Shiv Shakti</h1>
+  <p id="hTag"></p>
+  <div class="badge-row">
+    <span class="pill tbl" id="tblPill">Table -</span>
+    <span class="pill"><span class="vegdot"></span> Pure Veg</span>
+  </div>
+</div>
+
+<div class="track" id="track"></div>
+
+<div class="search"><input id="q" type="search" placeholder="Dish search karein... (paneer, pizza, chai)" autocomplete="off"></div>
+<div class="chips" id="chips"></div>
+<div id="menu"></div>
+
+<ul class="notes">
+  <li>Sabhi items 20 se 25 minute me serve hote hain.</li>
+  <li>Order dene ke baad bina genuine reason ke cancel ya change nahi hoga.</li>
+  <li>Kuch items availability par depend karte hain.</li>
+  <li>Koi bhi problem ho to management ko batayein.</li>
+</ul>
+
+<button class="fab" id="callBtn">🔔 Waiter bulayein</button>
+<button class="cartbar" id="cartBar" style="display:none"><span id="cbCount"></span><b id="cbTotal"></b></button>
+
+<div class="sheetbg" id="sheetBg">
+  <div class="sheet" id="sheet">
+    <h3>Aapka Order <span id="shTbl" style="font-size:14px;color:#7a6e4e"></span></h3>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="shTotal"></span></div>
+    <textarea class="note" id="note" rows="2" maxlength="200" placeholder="Koi khaas request? (kam teekha, bina pyaz, ...)"></textarea>
+    <div class="warn">Order bhejne ke baad cancel ya change nahi hoga. Payment khana khane ke baad counter par.</div>
+    <button class="btn" id="placeBtn">Order bhejein</button>
+    <button class="btn ghost" id="closeBtn">Aur items jodein</button>
+  </div>
+</div>
+
+<div class="pick" id="pick">
+  <h2>Welcome!</h2>
+  <p>Apni table ka number chunein:</p>
+  <div class="grid" id="pickGrid"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="menu.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Codes - Shiv Shakti</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="qrtools noprint">
+  <h2 class="serif" style="color:#14301f;margin:0 0 4px">Table QR Codes</h2>
+  <p style="color:#7a6e4e;margin:0 0 10px">Apni website ka address daalein (jahan ye project upload hua hai). Har table ka alag QR neeche ban jayega. Print karke table stand par lagayein.</p>
+  <label>Website ka address</label>
+  <input id="base" placeholder="https://shivshakti.vercel.app">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" style="width:auto;padding:10px 18px;margin:0" id="gen">QR banayein</button>
+    <button class="btn ghost" style="width:auto;padding:10px 18px;margin:0" onclick="window.print()">Print / PDF</button>
+  </div>
+  <p id="sample" style="font-size:13px;color:#7a6e4e;word-break:break-all"></p>
+</div>
+<div class="qrgrid" id="grid"></div>
+
+<script src="config.js"></script>
+<script src="qrcode.min.js"></script>
+<script src="qr.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kitchen Dashboard - Shiv Shakti</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+
+<div id="loginBox" class="login" style="display:none">
+  <h2 class="serif" style="margin:0;color:#14301f">Kitchen Dashboard</h2>
+  <p style="color:#7a6e4e;margin:4px 0 0">Password daalein</p>
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="btn" id="loginBtn">Login</button>
+  <div id="loginErr" style="color:#b3321f;font-size:13px;margin-top:8px"></div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="atop">
+    <h1 id="aName">Shiv Shakti</h1>
+    <div class="stats">
+      <div class="stat">Naye: <b id="sNew">0</b></div>
+      <div class="stat">Aaj ke orders: <b id="sToday">0</b></div>
+      <div class="stat">Aaj ki sale: <b id="sSale">0</b></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="small-btn" id="soundBtn">🔇 Sound band</button>
+      <button class="small-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-tab="live">Live Orders <span class="cnt" id="cLive" style="display:none">0</span></button>
+    <button class="tab" data-tab="done">Pura hue (aaj)</button>
+    <button class="tab" data-tab="menu">Menu On/Off</button>
+  </div>
+
+  <div id="viewLive" class="orders"></div>
+  <div id="viewDone" class="orders" style="display:none"></div>
+  <div id="viewMenu" style="display:none;padding-bottom:40px"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="menu.js"></script>
+<script src="db.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
